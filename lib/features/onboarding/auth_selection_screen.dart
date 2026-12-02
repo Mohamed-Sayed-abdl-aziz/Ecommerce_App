@@ -52,7 +52,7 @@ class AuthSelectionScreen extends StatelessWidget {
                 side: BorderSide(color: AppColors.primaryColor, width: 1.5),
               ),
               child: Text(
-                "login",
+                "Login",
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: .bold,
