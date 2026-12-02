@@ -38,6 +38,8 @@ dependencies:
   dio: ^5.11.1
   cached_network_image: ^4.0.7
   flutter_native_splash: ^2.4.8
+  smooth_page_indicator: ^3.0.0
+  animate_do: ^5.1.0
 
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
