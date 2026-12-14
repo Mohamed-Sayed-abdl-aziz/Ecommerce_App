@@ -8,7 +8,7 @@ class ApiHandlerDioE {
     try {
       final response = await action();
       return SuccessApi(response);
-    } on Exception catch (e) {
+    } catch (e) {
       return ErrorApi(_handleError(e));
     }
   }

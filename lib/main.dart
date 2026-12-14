@@ -1,26 +1,33 @@
-import 'package:ecommerce_app/features/auth/view/screens/login_screen.dart';
-import 'package:ecommerce_app/features/auth/view/screens/sign_up_screen.dart';
-import 'package:ecommerce_app/features/onboarding/auth_selection_screen.dart';
-import 'package:ecommerce_app/features/onboarding/onboarding_screen.dart';
+import 'package:ecommerce_app/core/utils/app_colors.dart';
+import 'package:ecommerce_app/features/home/home_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const EcommerceApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class EcommerceApp extends StatelessWidget {
+  const EcommerceApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: OnboardingScreen.routeName,
-      routes: {
-        OnboardingScreen.routeName: (context) => OnboardingScreen(),
-        LogInScreen.routeName: (context) => LogInScreen(),
-        AuthSelectionScreen.routeName: (context) => const AuthSelectionScreen(),
-        SignUpScreen.routeName: (context) => const SignUpScreen(),
-      },
+      debugShowCheckedModeBanner: false,
+      title: 'Fashion Store',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primaryColor,
+          primary: AppColors.primaryColor,
+        ),
+        scaffoldBackgroundColor: AppColors.backgroundColor,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColors.backgroundColor,
+          centerTitle: true,
+          scrolledUnderElevation: 0,
+        ),
+      ),
+      initialRoute: HomeView.routeName,
+      routes: {HomeView.routeName: (context) => const HomeView()},
     );
   }
 }
