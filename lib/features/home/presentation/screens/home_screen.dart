@@ -5,6 +5,7 @@ import 'package:ecommerce_app/features/category_products/presentation/screens/ca
 import 'package:ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:ecommerce_app/features/home/presentation/widgets/categories_list.dart';
 import 'package:ecommerce_app/features/home/presentation/widgets/home_header.dart';
+import 'package:ecommerce_app/features/product_details/presentation/screens/product_details_screen.dart';
 import 'package:ecommerce_app/features/products/data/models/category_model.dart';
 import 'package:ecommerce_app/features/products/data/repositories/products_repository.dart';
 import 'package:ecommerce_app/features/products/presentation/widgets/products_grid.dart';
@@ -44,11 +45,8 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: ProductsGrid(
                     products: products,
-                    onProductTap: (product) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('${product.title}: next step')),
-                      );
-                    },
+                    onProductTap: (product) =>
+                        ProductDetailsScreen.open(context, product),
                   ),
                 ),
               ],

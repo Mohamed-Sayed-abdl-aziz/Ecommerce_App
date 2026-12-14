@@ -4,6 +4,7 @@ import 'package:ecommerce_app/features/favourite/presentation/cubit/favourite_cu
 import 'package:ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:ecommerce_app/features/home/presentation/screens/home_screen.dart';
 import 'package:ecommerce_app/features/products/data/repositories/products_repository.dart';
+import 'package:ecommerce_app/features/search/presentation/screens/search_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,7 +36,7 @@ class _MainScreenState extends State<MainScreen> {
                     ..getHomeData(),
               child: const HomeScreen(),
             ),
-            const Center(child: Text('Search')),
+            SearchScreen.create(),
             const Center(child: Text('Favourite')),
           ],
         ),
@@ -43,7 +44,10 @@ class _MainScreenState extends State<MainScreen> {
           currentIndex: _currentIndex,
           selectedItemColor: AppColors.primaryColor,
           backgroundColor: AppColors.backgroundColor,
-          onTap: (index) => setState(() => _currentIndex = index),
+          onTap: (index) {
+            FocusManager.instance.primaryFocus?.unfocus();
+            setState(() => _currentIndex = index);
+          },
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined),
