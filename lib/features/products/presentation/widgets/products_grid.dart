@@ -26,6 +26,7 @@ class ProductsGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final product = products[index];
         return ProductCard(
+          key: ValueKey(product.id),
           product: product,
           onTap: () => onProductTap(product),
         );

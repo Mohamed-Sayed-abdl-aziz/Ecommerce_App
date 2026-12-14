@@ -1,6 +1,7 @@
 import 'package:ecommerce_app/core/utils/app_colors.dart';
 import 'package:ecommerce_app/core/widgets/app_dialog.dart';
 import 'package:ecommerce_app/features/favourite/presentation/cubit/favourite_cubit.dart';
+import 'package:ecommerce_app/features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ecommerce_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:ecommerce_app/features/home/presentation/screens/home_screen.dart';
 import 'package:ecommerce_app/features/products/data/repositories/products_repository.dart';
@@ -37,7 +38,7 @@ class _MainScreenState extends State<MainScreen> {
               child: const HomeScreen(),
             ),
             SearchScreen.create(),
-            const Center(child: Text('Favourite')),
+            const FavouriteScreen(),
           ],
         ),
         bottomNavigationBar: BottomNavigationBar(
