@@ -17,7 +17,6 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> getHomeData() async {
     emit(HomeLoading());
 
-    // بنبدأ الطلبين الأول، وبعدين نستناهم
     final categoriesFuture = _repository.getCategories();
     final productsFuture = _repository.getHomeProducts();
     final categoriesResult = await categoriesFuture;
