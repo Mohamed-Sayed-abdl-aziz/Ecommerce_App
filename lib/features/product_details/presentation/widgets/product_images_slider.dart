@@ -12,14 +12,12 @@ class ProductImagesSlider extends StatefulWidget {
 }
 
 class _ProductImagesSliderState extends State<ProductImagesSlider> {
-  // رقم الصورة الظاهرة دلوقتي
   int _currentImage = 0;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // PageView: كل صورة في صفحة، وبتقلب بالسحب
         Expanded(
           child: PageView.builder(
             itemCount: widget.images.length,
@@ -31,13 +29,11 @@ class _ProductImagesSliderState extends State<ProductImagesSlider> {
             ),
           ),
         ),
-        // النقط بتظهر بس لو فيه أكتر من صورة
         if (widget.images.length > 1)
           Padding(
             padding: const EdgeInsets.all(8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              // List.generate: بتعمل نقطة لكل صورة
               children: List.generate(
                 widget.images.length,
                 (index) => Container(
@@ -46,7 +42,6 @@ class _ProductImagesSliderState extends State<ProductImagesSlider> {
                   margin: const EdgeInsets.symmetric(horizontal: 3),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    // النقطة الحالية غامقة والباقي رمادي
                     color: index == _currentImage
                         ? AppColors.secondaryColor
                         : Colors.grey.shade400,
